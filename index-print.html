@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞书 AI 工作台 · 打印版</title>
+<link rel="stylesheet" href="foundations/fonts.css">
+<link rel="stylesheet" href="foundations/tokens.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #e9e7e2; font-family: var(--font-sans); color: var(--fg-primary); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #root { min-height: 100vh; }
+
+  .page {
+    width: 1440px;
+    height: 900px;
+    background: #ffffff;
+    position: relative;
+    margin: 24px auto;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-label {
+    position: absolute;
+    top: 16px;
+    left: 24px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: rgba(0,0,0,0.45);
+    letter-spacing: 0.04em;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .title-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 120px;
+    background: #fbf9f5;
+  }
+  .title-page h1 {
+    font-family: var(--font-serif);
+    font-size: 88px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+    line-height: 1;
+  }
+  .title-page h1 em {
+    color: var(--brand-500);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .title-page p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--fg-tertiary);
+    margin: 0 0 32px;
+    max-width: 800px;
+    line-height: 1.5;
+  }
+  .title-page .meta {
+    margin-top: 60px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-tertiary);
+    letter-spacing: 0.05em;
+  }
+
+  .section-divider {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 120px;
+    background: var(--ink-1000);
+    color: white;
+  }
+  .section-divider .num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-divider h2 {
+    font-family: var(--font-serif);
+    font-size: 80px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin: 0 0 18px;
+  }
+  .section-divider p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+    max-width: 800px;
+    line-height: 1.5;
+  }
+
+  @page { size: 1440px 900px; margin: 0; }
+
+  @media print {
+    html, body { background: white; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="shared/mock-data.jsx"></script>
+<script type="text/babel" src="shared/ui-primitives.jsx"></script>
+
+<script type="text/babel" src="variants/variant-a-threepane.jsx"></script>
+<script type="text/babel" src="variants/variant-b-taskcenter.jsx"></script>
+<script type="text/babel" src="variants/variant-c-chat.jsx"></script>
+<script type="text/babel" src="variants/scenarios.jsx"></script>
+<script type="text/babel" src="variants/scenario-live-preview.jsx"></script>
+<script type="text/babel" src="variants/scenarios-6.jsx"></script>
+
+<script type="text/babel">
+const T = {
+  scenario: "squad",
+  agentAutonomy: "semi",
+  cliDensity: "inline",
+  showWatchers: true,
+};
+
+function Page({ label, children }) {
+  return (
+    <div className="page">
+      {label && <div className="page-label">{label}</div>}
+      {children}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      {/* Cover */}
+      <div className="page title-page">
+        <div className="page-label">Cover</div>
+        <h1>飞书 <em>AI</em> 工作台</h1>
+        <p>把 Claude Code 从私聊终端，变成群组里的协作成员。<br/>三个信息架构方向 · 六个真实运营场景。</p>
+        <div className="meta">林远 · 2025 · 内部评审稿</div>
+      </div>
+
+      {/* Section 1 divider */}
+      <div className="page section-divider">
+        <div className="num">Part 01 · 信息架构</div>
+        <h2>三个方向</h2>
+        <p>从 Claude Code 怎样"嵌入"飞书这件事出发，三种不同的组织方式——主推三栏工作台，备选任务中心，兜底纯群聊增强。</p>
+      </div>
+
+      <Page label="A · 三栏工作台 — 群聊 + Claude 工作区（主推）">
+        <VariantA tweaks={T} scenario={T.scenario}/>
+      </Page>
+      <Page label="B · 任务中心 — 派活是主角，群聊是入口">
+        <VariantB tweaks={T} scenario={T.scenario}/>
+      </Page>
+      <Page label="C · 纯群聊增强 — 保留 IM 原生，消息层富化">
+        <VariantC tweaks={T} scenario={T.scenario}/>
+      </Page>
+
+      {/* Section 2 divider */}
+      <div className="page section-divider">
+        <div className="num">Part 02 · 真实场景</div>
+        <h2>六个场景</h2>
+        <p>从多人并行派活、数据分析、产品 Demo，到知识沉淀、A/B 部署、活动 H5 实时评审 —— 覆盖派活到交付的完整链路。</p>
+      </div>
+
+      <Page label="场景 1 · 双11 会场活动配置 — 多人并行派活">
+        <Scenario1_Shuang11/>
+      </Page>
+      <Page label="场景 2 · 高价值用户数据挖掘 — Claude 作数据分析师">
+        <Scenario2_Mining/>
+      </Page>
+      <Page label="场景 3 · 会员订阅 Demo — 被阻塞 · 等视觉确认">
+        <Scenario3_Demo/>
+      </Page>
+      <Page label="场景 4 · 直播复盘自动整理 — 定时触发 · 主动产出">
+        <Scenario4_Wiki/>
+      </Page>
+      <Page label="场景 5 · 新客首单券 A/B 部署 — 灰度监控中">
+        <Scenario5_AB/>
+      </Page>
+      <Page label="场景 6 · 双11 主会场 H5 — 实时预览 + 楼层行内评审">
+        <Scenario6_LiveActivity/>
+      </Page>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+// Auto-print once fonts + JSX are ready
+(async () => {
+  try { await document.fonts?.ready; } catch (e) {}
+  await new Promise(r => setTimeout(r, 1200));
+  window.print();
+})();
+</script>
+</body>
+</html>

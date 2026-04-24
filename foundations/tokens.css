@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Steve Design System — Tokens  (v0.2 · Notion-leaning)
+   ==========================================================================
+   Pure white canvas. Warm-white alt surface. Near-black text at 95% opacity.
+   Whisper borders at 10% black. Multi-layer whisper shadows.
+   Two accents: Notion Blue (primary interactive) + Steve Orange (brand moment).
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     CANVAS  — pure white + warm-white alternation (Notion pattern)
+  ------------------------------------------------------------------ */
+  --white:        #ffffff;   /* primary canvas                        */
+  --warm-white:   #f6f5f4;   /* alternation sections, subtle fills    */
+  --warm-white-2: #efeeea;   /* deeper fill, hover                    */
+  --paper-300:    #e4e2dd;   /* warm deep fill                        */
+
+  /* ------------------------------------------------------------------
+     INK  — warm near-blacks via rgba, warm grays
+  ------------------------------------------------------------------ */
+  --ink-primary:   rgba(0,0,0,0.95);  /* headings, body                */
+  --ink-secondary: #615d59;           /* secondary text                */
+  --ink-tertiary:  #87857f;           /* metadata                      */
+  --ink-muted:     #a39e98;           /* placeholder, disabled         */
+  --ink-1000:      #141413;           /* dark surface base             */
+  --ink-900:       #1f1f1d;
+  --ink-800:       #31302e;
+  --ink-700:       #4d4c48;
+
+  /* ------------------------------------------------------------------
+     BORDERS  — whisper-weight
+  ------------------------------------------------------------------ */
+  --border-whisper:  1px solid rgba(0,0,0,0.08);
+  --border-default:  1px solid rgba(0,0,0,0.1);
+  --border-strong:   1px solid rgba(0,0,0,0.15);
+  --border-dark:     1px solid rgba(255,255,255,0.08);
+
+  /* ------------------------------------------------------------------
+     ACCENTS
+     Notion Blue — primary interactive (links, focus, CTAs)
+     Steve Orange — brand moment, used once per screen
+  ------------------------------------------------------------------ */
+  --blue-50:     #f2f9ff;
+  --blue-100:    #d9ecff;
+  --blue-500:    #0075de;   /* Notion Blue — primary                  */
+  --blue-600:    #005bab;
+  --blue-700:    #003f78;
+
+  --brand-50:    #fbece2;
+  --brand-100:   #f5d2bc;
+  --brand-300:   #e89a73;
+  --brand-500:   #d06a3a;   /* Steve Orange                            */
+  --brand-600:   #b85527;
+  --brand-700:   #8e3d18;
+
+  /* semantic */
+  --success-50:  #e6f2ea;
+  --success-500: #1f7a4c;
+  --success-700: #0f5131;
+  --warning-50:  #fbeedb;
+  --warning-500: #a86a1a;
+  --danger-50:   #f8e3e0;
+  --danger-500:  #b53333;
+
+  /* ------------------------------------------------------------------
+     TYPOGRAPHY
+  ------------------------------------------------------------------ */
+  --font-serif:  "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans:   "Inter Tight", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono:   "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  --fs-display:  64px;
+  --fs-h1:       48px;
+  --fs-h2:       36px;
+  --fs-h3:       28px;
+  --fs-h4:       22px;
+  --fs-h5:       18px;
+  --fs-body-lg:  19px;
+  --fs-body:     16px;
+  --fs-body-sm:  14px;
+  --fs-caption:  13px;
+  --fs-label:    12px;
+  --fs-overline: 11px;
+
+  --lh-tight:    1.05;
+  --lh-snug:     1.22;
+  --lh-normal:   1.5;
+  --lh-relaxed:  1.6;
+
+  --ls-display:  -0.034em;  /* big Fraunces, compressed                */
+  --ls-tight:    -0.02em;
+  --ls-snug:     -0.012em;
+  --ls-normal:   0;
+  --ls-wide:     0.04em;
+  --ls-overline: 0.14em;
+
+  /* ------------------------------------------------------------------
+     SPACING  — 4px base
+  ------------------------------------------------------------------ */
+  --space-1:  4px;  --space-2:  8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px; --space-32: 128px;
+
+  /* ------------------------------------------------------------------
+     RADII
+  ------------------------------------------------------------------ */
+  --radius-xs:   4px;   --radius-sm:  6px;   --radius-md:  8px;
+  --radius-lg:  12px;   --radius-xl: 16px;   --radius-2xl: 24px;
+  --radius-3xl: 32px;   --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------
+     SHADOWS  — Notion-style multi-layer whispers
+  ------------------------------------------------------------------ */
+  --shadow-whisper:
+    0 0.175px 1.04px rgba(0,0,0,0.01),
+    0 0.8px 2.9px rgba(0,0,0,0.02),
+    0 2px 7.85px rgba(0,0,0,0.027),
+    0 4px 18px rgba(0,0,0,0.04);
+
+  --shadow-card:
+    0 1px 2px rgba(0,0,0,0.03),
+    0 4px 10px rgba(0,0,0,0.04),
+    0 12px 28px rgba(0,0,0,0.05);
+
+  --shadow-pop:
+    0 1px 3px rgba(0,0,0,0.01),
+    0 3px 7px rgba(0,0,0,0.02),
+    0 7px 15px rgba(0,0,0,0.02),
+    0 14px 28px rgba(0,0,0,0.04),
+    0 23px 52px rgba(0,0,0,0.05);
+
+  --shadow-ring:       0 0 0 1px rgba(0,0,0,0.1);
+  --shadow-ring-blue:  0 0 0 2px rgba(0,117,222,0.2);
+  --shadow-ring-brand: 0 0 0 1px var(--brand-500);
+
+  /* ------------------------------------------------------------------
+     MOTION
+  ------------------------------------------------------------------ */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:    120ms;
+  --dur-base:    200ms;
+  --dur-slow:    320ms;
+
+  /* ------------------------------------------------------------------
+     SEMANTIC
+  ------------------------------------------------------------------ */
+  --bg-canvas:       var(--white);
+  --bg-alt:          var(--white);
+  --bg-surface:      var(--white);
+  --bg-surface-2:    var(--white);
+  --bg-inverse:      var(--ink-1000);
+  --fg-primary:      var(--ink-primary);
+  --fg-secondary:    var(--ink-secondary);
+  --fg-tertiary:     var(--ink-tertiary);
+  --fg-muted:        var(--ink-muted);
+  --accent:          var(--blue-500);
+  --accent-hover:    var(--blue-600);
+  --accent-surface:  var(--blue-50);
+  --brand:           var(--brand-500);
+  --brand-ink:       var(--brand-700);
+  --brand-surface:   var(--brand-50);
+}
+
+[data-theme="dark"], .on-dark {
+  --bg-canvas:    var(--ink-1000);
+  --bg-alt:       var(--ink-900);
+  --bg-surface:   var(--ink-900);
+  --bg-surface-2: var(--ink-800);
+  --fg-primary:   #fafaf8;
+  --fg-secondary: #c8c6c0;
+  --fg-tertiary:  #87857f;
+}
